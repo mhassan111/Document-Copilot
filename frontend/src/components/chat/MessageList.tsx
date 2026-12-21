@@ -44,15 +44,19 @@ export function MessageList({
 
   return (
     <ChatContainerRoot className="relative flex-1">
-      <ChatContainerContent className="mx-auto w-full max-w-3xl gap-6 px-4 py-6">
+      <ChatContainerContent className="mx-auto w-full max-w-3xl gap-7 px-4 py-8 sm:px-6">
         {messages.length === 0 ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-6 py-12 text-center">
-            <div className="space-y-1">
-              <h2 className="text-lg font-semibold text-foreground">
-                Ask about SEC filings
+          <div className="flex flex-1 flex-col items-center justify-center gap-7 py-12 text-center">
+            <div className="max-w-lg space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                Research, with the source attached
+              </p>
+              <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+                What would you like to uncover?
               </h2>
-              <p className="text-sm text-muted-foreground">
-                Every answer is grounded in source documents with citations.
+              <p className="text-sm leading-6 text-muted-foreground">
+                Ask a question across SEC filings. Each answer includes citations to the documents
+                behind it.
               </p>
             </div>
             <div className="flex flex-wrap justify-center gap-2">
@@ -60,7 +64,7 @@ export function MessageList({
                 <PromptSuggestion
                   key={question}
                   size="sm"
-                  className="text-xs"
+                  className="rounded-full border-border/80 bg-white/75 px-3.5 text-xs shadow-sm hover:border-primary/25 hover:bg-white"
                   onClick={() => onSendSuggestion(question)}
                 >
                   {question}

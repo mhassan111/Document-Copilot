@@ -72,7 +72,7 @@ def format_passages_for_agent(passages: list[RetrievedPassage]) -> str:
     output = "\n\n".join(blocks)
     if len(output) > MAX_AGENT_OUTPUT_CHARS:
         output = (
-            output[:MAX_AGENT_OUTPUT_CHARS]
-            + f"\n... truncated to {len(passages)} passages."
+                output[:MAX_AGENT_OUTPUT_CHARS]
+                + f"\n... truncated to {len(passages)} passages."
         )
     return output

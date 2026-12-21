@@ -15,10 +15,10 @@ function ChatHeader() {
   const activeThread = threads.find((thread) => thread.id === threadId)
 
   return (
-    <header className="flex h-14 shrink-0 items-center gap-2 border-b bg-background/80 px-3 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="flex h-16 shrink-0 items-center gap-3 border-b border-border/70 bg-background/75 px-4 backdrop-blur-xl supports-[backdrop-filter]:bg-background/65 sm:px-6">
       <SidebarTrigger className="text-muted-foreground" />
-      <span className="truncate text-sm font-medium text-foreground">
-        {activeThread?.title ?? 'Document Copilot'}
+      <span className="truncate text-sm font-semibold tracking-tight text-foreground">
+        {activeThread?.title ?? 'DocumentCopilot AI'}
       </span>
     </header>
   )

@@ -23,33 +23,40 @@ export function ChatEmptyPage() {
   }
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-8 p-6">
-      <div className="flex flex-col items-center gap-4 text-center">
-        <LogoMark className="size-12" />
-        <div className="space-y-1.5">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            How can I help with your filings?
+    <div className="flex flex-1 flex-col items-center justify-center gap-9 overflow-y-auto bg-gradient-to-br from-emerald-50/80 via-background to-sky-50/70 px-5 py-12 sm:gap-10 sm:px-8">
+      <div className="flex max-w-2xl flex-col items-center gap-5 text-center">
+        <LogoMark className="size-14 rounded-2xl p-3" />
+        <div className="space-y-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            Your filing research workspace
+          </p>
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Find the signal in every filing.
           </h1>
-          <p className="max-w-md text-sm text-muted-foreground">
-            Ask a question about SEC filings. Every answer is grounded in source documents
-            with verifiable citations.
+          <p className="mx-auto max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
+            Ask across SEC filings and get clear, source-backed answers with citations you can verify.
           </p>
         </div>
       </div>
 
-      <div className="grid w-full max-w-xl gap-2 sm:grid-cols-2">
-        {EXAMPLE_QUESTIONS.map((question) => (
-          <PromptSuggestion
-            key={question}
-            variant="outline"
-            size="default"
-            className="h-auto justify-start rounded-xl px-4 py-3 text-left text-sm font-normal whitespace-normal"
-            disabled={isStarting}
-            onClick={() => void startConversation(question)}
-          >
-            {question}
-          </PromptSuggestion>
-        ))}
+      <div className="w-full max-w-3xl">
+        <p className="mb-3 text-center text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+          Try a research question
+        </p>
+        <div className="grid w-full gap-3 sm:grid-cols-2">
+          {EXAMPLE_QUESTIONS.map((question) => (
+            <PromptSuggestion
+              key={question}
+              variant="outline"
+              size="default"
+              className="h-full min-h-20 justify-start rounded-2xl border-white/80 bg-white/75 px-4 py-4 text-left text-sm leading-5 font-medium whitespace-normal shadow-sm transition hover:-translate-y-0.5 hover:border-primary/25 hover:bg-white hover:shadow-md"
+              disabled={isStarting}
+              onClick={() => void startConversation(question)}
+            >
+              {question}
+            </PromptSuggestion>
+          ))}
+        </div>
       </div>
     </div>
   )

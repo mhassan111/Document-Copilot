@@ -55,8 +55,8 @@ export function SignUp() {
 
   return (
     <AuthLayout
-      title="Create account"
-      description="Sign up with your work email to use Document Copilot."
+      title="Create your account"
+      description="Set up your secure workspace for faster, source-backed filing research."
     >
       <form className="space-y-4" onSubmit={handleSubmit}>
         <div className="space-y-2">
@@ -68,7 +68,8 @@ export function SignUp() {
             required
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            placeholder="you@driftwood.com"
+            className="h-11 rounded-xl bg-background/70 px-3.5"
+            placeholder="you@company.com"
           />
         </div>
 
@@ -81,6 +82,7 @@ export function SignUp() {
             required
             value={password}
             onChange={(event) => setPassword(event.target.value)}
+            className="h-11 rounded-xl bg-background/70 px-3.5"
           />
         </div>
 
@@ -93,6 +95,7 @@ export function SignUp() {
             required
             value={confirmPassword}
             onChange={(event) => setConfirmPassword(event.target.value)}
+            className="h-11 rounded-xl bg-background/70 px-3.5"
           />
         </div>
 
@@ -108,14 +111,14 @@ export function SignUp() {
           </p>
         ) : null}
 
-        <Button type="submit" className="w-full" disabled={isSubmitting}>
-          {isSubmitting ? 'Creating account…' : 'Create account'}
+        <Button type="submit" className="h-11 w-full rounded-xl text-sm font-semibold shadow-sm" disabled={isSubmitting}>
+          {isSubmitting ? 'Setting up your account…' : 'Create your account'}
         </Button>
       </form>
 
-      <p className="mt-4 text-center text-sm text-muted-foreground">
-        Already have an account?{' '}
-        <Link to="/login" className="text-foreground underline-offset-4 hover:underline">
+      <p className="mt-6 text-center text-sm text-muted-foreground">
+        Already have a workspace?{' '}
+        <Link to="/login" className="font-semibold text-primary underline-offset-4 hover:underline">
           Sign in
         </Link>
       </p>

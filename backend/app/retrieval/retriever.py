@@ -21,14 +21,14 @@ from app.database.models import DocumentChunk, SourceDocument
 
 class DocumentRetriever:
     def search(
-        self,
-        query: str,
-        *,
-        filters: SearchFilters | None = None,
-        top_k: int | None = None,
-        candidate_k: int | None = None,
-        include_neighbors: bool = True,
-        session: Session | None = None,
+            self,
+            query: str,
+            *,
+            filters: SearchFilters | None = None,
+            top_k: int | None = None,
+            candidate_k: int | None = None,
+            include_neighbors: bool = True,
+            session: Session | None = None,
     ) -> list[RetrievedPassage]:
         resolved_top_k = top_k if top_k is not None else settings.retrieval_top_k
         resolved_candidate_k = (
@@ -55,14 +55,14 @@ class DocumentRetriever:
             )
 
     def _search_with_session(
-        self,
-        session: Session,
-        query: str,
-        *,
-        filters: SearchFilters | None,
-        top_k: int,
-        candidate_k: int,
-        include_neighbors: bool,
+            self,
+            session: Session,
+            query: str,
+            *,
+            filters: SearchFilters | None,
+            top_k: int,
+            candidate_k: int,
+            include_neighbors: bool,
     ) -> list[RetrievedPassage]:
         with ThreadPoolExecutor(max_workers=2) as prep:
             embed_future = prep.submit(embed_query, query)
@@ -102,9 +102,9 @@ class DocumentRetriever:
             neighbors: list[RetrievedPassage] = []
             if include_neighbors:
                 for neighbor_chunk in get_surrounding_chunks(
-                    session,
-                    chunk_id,
-                    settings.retrieval_neighbor_radius,
+                        session,
+                        chunk_id,
+                        settings.retrieval_neighbor_radius,
                 ):
                     if neighbor_chunk.id in seen_neighbor_ids:
                         continue
@@ -132,11 +132,11 @@ class DocumentRetriever:
 
 
 def _dual_search(
-    query_vec: list[float],
-    fts_query: str,
-    *,
-    candidate_k: int,
-    filters: SearchFilters | None,
+        query_vec: list[float],
+        fts_query: str,
+        *,
+        candidate_k: int,
+        filters: SearchFilters | None,
 ) -> tuple[list[RankedChunkHit], list[RankedChunkHit]]:
     """Run semantic and full-text search in parallel (separate DB sessions)."""
 
@@ -165,11 +165,11 @@ def _dual_search(
 
 
 def _passage_from_chunk(
-    chunk: DocumentChunk,
-    document: SourceDocument,
-    *,
-    fusion_score: float,
-    neighbors: list[RetrievedPassage] | None = None,
+        chunk: DocumentChunk,
+        document: SourceDocument,
+        *,
+        fusion_score: float,
+        neighbors: list[RetrievedPassage] | None = None,
 ) -> RetrievedPassage:
     return RetrievedPassage(
         chunk_id=chunk.id,

@@ -5,8 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from pydantic_ai import Agent, UsageLimits
-from pydantic_ai.models.openai import OpenAIChatModel
-from pydantic_ai.providers.openai import OpenAIProvider
+from pydantic_ai.models.google import GoogleModel
+from pydantic_ai.providers.google import GoogleProvider
 
 from app.assistant.deps import DocumentAgentDeps
 from app.assistant.outputs import GroundedAnswer
@@ -28,12 +28,9 @@ _document_agent: Agent[DocumentAgentDeps, GroundedAnswer] | None = None
 def get_document_agent() -> Agent[DocumentAgentDeps, GroundedAnswer]:
     global _document_agent
     if _document_agent is None:
-        model = OpenAIChatModel(
+        model = GoogleModel(
             settings.gemini_chat_model,
-            provider=OpenAIProvider(
-                base_url=settings.gemini_base_url,
-                api_key=settings.gemini_api_key,
-            ),
+            provider=GoogleProvider(api_key=settings.gemini_api_key),
         )
         _document_agent = Agent(
             model,

@@ -36,10 +36,10 @@ export function Login() {
 
   return (
     <AuthLayout
-      title="Sign in"
-      description="Use your email and password to access Document Copilot."
+      title="Welcome back"
+      description="Sign in to continue your filing research with DocumentCopilot AI."
     >
-      <form className="space-y-4" onSubmit={handleSubmit}>
+      <form className="space-y-5" onSubmit={handleSubmit}>
         <div className="space-y-2">
           <Label htmlFor="email">Email</Label>
           <Input
@@ -49,7 +49,8 @@ export function Login() {
             required
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            placeholder="you@driftwood.com"
+            className="h-11 rounded-xl bg-background/70 px-3.5"
+            placeholder="you@company.com"
           />
         </div>
 
@@ -62,6 +63,7 @@ export function Login() {
             required
             value={password}
             onChange={(event) => setPassword(event.target.value)}
+            className="h-11 rounded-xl bg-background/70 px-3.5"
           />
         </div>
 
@@ -71,14 +73,14 @@ export function Login() {
           </p>
         ) : null}
 
-        <Button type="submit" className="w-full" disabled={isSubmitting}>
-          {isSubmitting ? 'Signing in…' : 'Sign in'}
+        <Button type="submit" className="h-11 w-full rounded-xl text-sm font-semibold shadow-sm" disabled={isSubmitting}>
+          {isSubmitting ? 'Signing you in…' : 'Sign in to your workspace'}
         </Button>
       </form>
 
-      <p className="mt-4 text-center text-sm text-muted-foreground">
-        Need an account?{' '}
-        <Link to="/signup" className="text-foreground underline-offset-4 hover:underline">
+      <p className="mt-6 text-center text-sm text-muted-foreground">
+        New to DocumentCopilot AI?{' '}
+        <Link to="/signup" className="font-semibold text-primary underline-offset-4 hover:underline">
           Sign up
         </Link>
       </p>

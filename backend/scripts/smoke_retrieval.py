@@ -20,6 +20,21 @@ SMOKE_QUERIES: list[tuple[str, SearchFilters | None]] = [
     ),
 ]
 
+_smoke_queries: list[tuple[str, SearchFilters | None]] = [
+    (
+        "Across Apple's 10-Ks, how did the revenue mix between iPhone, Services, Mac, iPad, and Wearables change?",
+        SearchFilters(ticker='AAPL', form='10-K')
+    ),
+    (
+        "How did NVIDIA describe demand drivers and customer concentration for its Data Center business?",
+        SearchFilters(ticker='NVDA', form='10-K'),
+    ),
+    (
+        "What changed in the way Microsoft describes Azure, AI infrastructure, and cloud capacity constraints?",
+        SearchFilters(ticker="MSFT", form="10-K"),
+    ),
+]
+
 
 def main() -> None:
     retriever = DocumentRetriever()

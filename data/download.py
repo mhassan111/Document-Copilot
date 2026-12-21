@@ -10,7 +10,6 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib import request
 
-
 # Params: edit these, then run `uv run data/download.py`
 USER_AGENT = "Document Copilot your.email@example.com"
 TICKERS = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL"]
@@ -120,18 +119,18 @@ def download_filings() -> dict:
 
 
 def extract_10k_filings(
-    submission: dict, target_years: set[str]
+        submission: dict, target_years: set[str]
 ) -> list[dict[str, str]]:
     recent = submission["filings"]["recent"] if "filings" in submission else submission
     filings = []
 
     for form, accession, document, filing_date, report_date in zip(
-        recent["form"],
-        recent["accessionNumber"],
-        recent["primaryDocument"],
-        recent["filingDate"],
-        recent["reportDate"],
-        strict=True,
+            recent["form"],
+            recent["accessionNumber"],
+            recent["primaryDocument"],
+            recent["filingDate"],
+            recent["reportDate"],
+            strict=True,
     ):
         year = (report_date or filing_date)[:4]
         if form == "10-K" and year in target_years:

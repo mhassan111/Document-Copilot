@@ -24,10 +24,10 @@ from app.retrieval.types import RetrievedPassage, SearchFilters, format_passages
 
 
 def _passage_from_chunk(
-    chunk: DocumentChunk,
-    document: SourceDocument,
-    *,
-    fusion_score: float = 0.0,
+        chunk: DocumentChunk,
+        document: SourceDocument,
+        *,
+        fusion_score: float = 0.0,
 ) -> RetrievedPassage:
     return RetrievedPassage(
         chunk_id=chunk.id,
@@ -55,12 +55,12 @@ def _parse_fiscal_years(raw: str | None) -> list[int] | None:
 
 
 def _search_sync(
-    deps: DocumentAgentDeps,
-    query: str,
-    *,
-    ticker: str | None,
-    form: str | None,
-    fiscal_years: str | None,
+        deps: DocumentAgentDeps,
+        query: str,
+        *,
+        ticker: str | None,
+        form: str | None,
+        fiscal_years: str | None,
 ) -> list[RetrievedPassage]:
     filters = SearchFilters(
         ticker=ticker,
@@ -80,8 +80,8 @@ def _read_chunk_sync(deps: DocumentAgentDeps, chunk_id: UUID) -> RetrievedPassag
 
 
 def _read_chunks_sync(
-    deps: DocumentAgentDeps,
-    chunk_ids: list[UUID],
+        deps: DocumentAgentDeps,
+        chunk_ids: list[UUID],
 ) -> list[RetrievedPassage]:
     with get_session() as session:
         chunks_by_id = get_chunks_by_ids(session, chunk_ids)
@@ -121,13 +121,13 @@ def _read_surrounding_sync(
 
 
 async def _run_tool(
-    deps: DocumentAgentDeps,
-    name: str,
-    detail: str,
-    fn,
-    /,
-    *args,
-    **kwargs,
+        deps: DocumentAgentDeps,
+        name: str,
+        detail: str,
+        fn,
+        /,
+        *args,
+        **kwargs,
 ):
     emit_tool_start(deps, name, detail)
     started = time.perf_counter()
@@ -145,11 +145,11 @@ async def _run_tool(
 
 
 async def search_filings(
-    ctx: RunContext[DocumentAgentDeps],
-    query: str,
-    ticker: str | None = None,
-    form: str | None = None,
-    fiscal_years: str | None = None,
+        ctx: RunContext[DocumentAgentDeps],
+        query: str,
+        ticker: str | None = None,
+        form: str | None = None,
+        fiscal_years: str | None = None,
 ) -> str:
     """Search SEC filings with hybrid retrieval. Optional filters: ticker, form, fiscal_years (comma-separated)."""
     filter_bits = [
@@ -227,9 +227,9 @@ async def read_chunks(ctx: RunContext[DocumentAgentDeps], chunk_ids: list[str]) 
 
 
 async def read_surrounding_chunks(
-    ctx: RunContext[DocumentAgentDeps],
-    chunk_id: str,
-    radius: int | None = None,
+        ctx: RunContext[DocumentAgentDeps],
+        chunk_id: str,
+        radius: int | None = None,
 ) -> str:
     """Read chunks before and after a given chunk within the same filing."""
     try:

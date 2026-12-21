@@ -83,11 +83,10 @@ export function ThreadSidebar() {
   return (
     <>
       <Sidebar>
-        <SidebarHeader className="gap-3 p-3">
-          <Logo className="px-1 py-1" />
+        <SidebarHeader className="gap-5 px-4 pb-4 pt-5">
+          <Logo className="px-1 py-1 [&>div>span:first-child]:text-sidebar-foreground [&>div>span:last-child]:text-sidebar-foreground/60" />
           <Button
-            variant="outline"
-            className="w-full justify-start gap-2 border-dashed bg-background/50 text-muted-foreground shadow-none hover:bg-muted/50 hover:text-foreground"
+            className="h-10 w-full justify-start gap-2 rounded-xl bg-sidebar-primary text-sidebar-primary-foreground shadow-sm hover:bg-sidebar-primary/90"
             onClick={() => void handleNewChat()}
             disabled={isCreating}
           >
@@ -96,7 +95,7 @@ export function ThreadSidebar() {
           </Button>
         </SidebarHeader>
 
-        <SidebarContent className="px-1">
+        <SidebarContent className="px-2">
           {isLoading ? (
             <SidebarGroup>
               <SidebarGroupContent>
@@ -118,7 +117,7 @@ export function ThreadSidebar() {
           ) : null}
 
           {!isLoading && !error && threads.length === 0 ? (
-            <p className="px-3 py-2 text-sm text-muted-foreground">No conversations yet.</p>
+            <p className="px-3 py-2 text-sm text-sidebar-foreground/60">Your research threads will appear here.</p>
           ) : null}
 
           {!isLoading && !error

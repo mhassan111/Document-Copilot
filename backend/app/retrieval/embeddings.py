@@ -8,7 +8,7 @@ from app.config import settings
 
 
 def _client() -> OpenAI:
-    return OpenAI(api_key=settings.gemini_api_key)
+    return OpenAI(api_key=settings.gemini_api_key, base_url=settings.gemini_base_url)
 
 
 def embed_query(text: str) -> list[float]:

@@ -24,14 +24,14 @@ Alternative: `uv run python app/main.py`
 
 ## Day-to-day
 
-| Task | Command |
-| --- | --- |
-| Install / update deps | `uv sync` |
-| Install ingestion deps | `uv sync --extra ingest` |
-| Add a dependency | `uv add <package>` |
-| Lint | `uv run ruff check .` |
-| Tests | `uv run pytest` |
-| DB migrations | `uv run alembic upgrade head` |
+| Task                   | Command                       |
+|------------------------|-------------------------------|
+| Install / update deps  | `uv sync`                     |
+| Install ingestion deps | `uv sync --extra ingest`      |
+| Add a dependency       | `uv add <package>`            |
+| Lint                   | `uv run ruff check .`         |
+| Tests                  | `uv run pytest`               |
+| DB migrations          | `uv run alembic upgrade head` |
 
 Env vars are read from `.env` via `app.config.settings` — do not call `os.getenv` in app code.
 

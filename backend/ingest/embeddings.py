@@ -8,7 +8,7 @@ from openai import OpenAI, RateLimitError
 
 from app.config import settings
 
-EMBED_BATCH_SIZE = 20  # ~6-13k tokens per request
+EMBED_BATCH_SIZE = 10  # ~6-13k tokens per request
 TOKENS_PER_MINUTE = 28_000  # stay under the 30k free-tier limit
 MAX_RETRIES = 8
 
@@ -33,9 +33,10 @@ def _embed_batch(batch: list[str], dims: int):
                 model=settings.gemini_embedding_model,
                 dimensions=dims,
             )
-        except RateLimitError:
+        except RateLimitError as e:
             if attempt == MAX_RETRIES - 1:
                 raise
+            print(f"  429: {e}", flush=True)
             print(f"  429 rate limited, sleeping {delay:.0f}s...", flush=True)
             time.sleep(delay)
             delay = min(delay * 1.5, 120)

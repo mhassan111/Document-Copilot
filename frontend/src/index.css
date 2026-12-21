@@ -4,50 +4,49 @@
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
 
-/* Strict light-only monochrome theme. Dark variants are scoped to a `.dark`
-   class that the app never applies, which keeps system dark mode from leaking
-   into third-party (shadcn / prompt-kit) components that ship `dark:` utilities. */
+/* Dark variants stay scoped to an explicit `.dark` class so system preferences
+   don't override the product's light research workspace. */
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.875rem;
 
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.18 0 0);
+  --background: oklch(0.985 0.008 165);
+  --foreground: oklch(0.22 0.025 215);
 
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0 0);
+  --card-foreground: oklch(0.22 0.025 215);
 
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0 0);
+  --popover-foreground: oklch(0.22 0.025 215);
 
-  --primary: oklch(0.18 0 0);
-  --primary-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.48 0.105 174);
+  --primary-foreground: oklch(0.99 0.008 165);
 
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.94 0.025 170);
+  --secondary-foreground: oklch(0.3 0.04 205);
 
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.52 0 0);
+  --muted: oklch(0.955 0.012 170);
+  --muted-foreground: oklch(0.52 0.025 210);
 
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --accent: oklch(0.93 0.035 170);
+  --accent-foreground: oklch(0.28 0.055 205);
 
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
 
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.6 0 0);
+  --border: oklch(0.9 0.018 175);
+  --input: oklch(0.89 0.02 175);
+  --ring: oklch(0.62 0.09 174);
 
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.18 0 0);
-  --sidebar-primary: oklch(0.18 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.94 0 0);
-  --sidebar-accent-foreground: oklch(0.18 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.6 0 0);
+  --sidebar: oklch(0.22 0.035 215);
+  --sidebar-foreground: oklch(0.95 0.012 175);
+  --sidebar-primary: oklch(0.75 0.12 166);
+  --sidebar-primary-foreground: oklch(0.2 0.035 215);
+  --sidebar-accent: oklch(0.29 0.04 210);
+  --sidebar-accent-foreground: oklch(0.97 0.01 175);
+  --sidebar-border: oklch(0.33 0.035 210);
+  --sidebar-ring: oklch(0.68 0.1 170);
 }
 
 @theme inline {
@@ -117,5 +116,10 @@
     margin: 0;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
   }
 }

@@ -71,10 +71,10 @@ async def list_threads(client: AsyncClient, user: CurrentUser) -> list[ThreadRes
 
 
 async def create_thread(
-    client: AsyncClient,
-    user: CurrentUser,
-    *,
-    title: str | None = None,
+        client: AsyncClient,
+        user: CurrentUser,
+        *,
+        title: str | None = None,
 ) -> ThreadResponse:
     thread_id = uuid.uuid4()
     response = await (
@@ -96,8 +96,27 @@ async def delete_thread(client: AsyncClient, thread_id: uuid.UUID) -> None:
     await client.table("chat_threads").delete().eq("id", str(thread_id)).execute()
 
 
+def __citation_rows_from_message(
+        assistant_message: UIMessage
+) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    message_id = assistant_message.id
+    if message_id is None:
+        return rows
+
+    for part in assistant_message.parts:
+        if not isinstance(part, CitationPart):
+            continue
+        data: CitationPayload = part.data
+        rows.append(
+            {
+
+            }
+        )
+
+
 def _citation_rows_from_message(
-    assistant_message: UIMessage,
+        assistant_message: UIMessage,
 ) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     message_id = assistant_message.id
@@ -210,12 +229,12 @@ async def get_next_sequence(client: AsyncClient, thread_id: uuid.UUID) -> int:
 
 
 async def append_grounded_turn(
-    client: AsyncClient,
-    *,
-    thread_id: uuid.UUID,
-    user_message: UIMessage,
-    assistant_message: UIMessage,
-    thread_title: str,
+        client: AsyncClient,
+        *,
+        thread_id: uuid.UUID,
+        user_message: UIMessage,
+        assistant_message: UIMessage,
+        thread_title: str,
 ) -> None:
     next_sequence = await get_next_sequence(client, thread_id)
     rows = [

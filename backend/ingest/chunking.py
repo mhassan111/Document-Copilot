@@ -95,7 +95,7 @@ def build_tokenizer(max_tokens: int = CHUNK_MAX_TOKENS) -> PatchedOpenAITokenize
 
 
 def build_hybrid_chunker(
-    max_tokens: int = CHUNK_MAX_TOKENS,
+        max_tokens: int = CHUNK_MAX_TOKENS,
 ) -> HybridChunker:
     # HybridChunker applies token-aware splits on top of HierarchicalChunker output.
     return HybridChunker(
@@ -144,11 +144,11 @@ def _section_from_chunk(meta: Any, text: str) -> str | None:
 
 
 def map_chunk_record(
-    *,
-    chunk_index: int,
-    chunk: Any,
-    chunker: HybridChunker,
-    filing_metadata: dict[str, Any],
+        *,
+        chunk_index: int,
+        chunk: Any,
+        chunker: HybridChunker,
+        filing_metadata: dict[str, Any],
 ) -> ChunkRecord:
     contextualized = chunker.contextualize(chunk=chunk)
     meta = chunk.meta
@@ -170,10 +170,10 @@ def map_chunk_record(
 
 
 def chunk_document(
-    html_path: Path,
-    filing_metadata: dict[str, Any],
-    *,
-    max_chunks: int | None = None,
+        html_path: Path,
+        filing_metadata: dict[str, Any],
+        *,
+        max_chunks: int | None = None,
 ) -> list[ChunkRecord]:
     html = html_path.read_text(encoding="utf-8")
     doc = convert_html_to_document(html_path)
@@ -252,11 +252,11 @@ def chunk_document(
 
 
 def _append_table_row_records(
-    *,
-    records: list[ChunkRecord],
-    table: ExtractedTable,
-    chunker: HybridChunker,
-    filing_metadata: dict[str, Any],
+        *,
+        records: list[ChunkRecord],
+        table: ExtractedTable,
+        chunker: HybridChunker,
+        filing_metadata: dict[str, Any],
 ) -> None:
     for row in table.rows:
         text = _table_row_chunk_text(table, row)
@@ -304,9 +304,9 @@ def _chunk_contains_table(chunk: Any) -> bool:
 
 
 def _matching_table_for_chunk(
-    chunk_text: str,
-    tables: list[ExtractedTable],
-    used_table_indexes: set[int],
+        chunk_text: str,
+        tables: list[ExtractedTable],
+        used_table_indexes: set[int],
 ) -> ExtractedTable | None:
     for table in tables:
         if table.table_index in used_table_indexes:

@@ -38,6 +38,7 @@ from app.schemas.chat import (
 
 router = APIRouter(prefix="/chat", tags=["chat"])
 
+
 def _chunk_role(
         chunk: DocumentChunk,
         anchor: DocumentChunk,
@@ -188,4 +189,22 @@ async def post_stream(
             retriever=retriever,
         ),
         media_type="text/event-stream",
+    )
+
+
+@router.post("/stream")
+async def post_stream(
+        body: StreamRequest,
+        user: CurrentUser = Depends(get_current_user),
+        access_token: str = Depends(get_access_token),
+) -> StreamingResponse:
+    await ensure_user(user)
+    thread = await require_thread_access(body.thread_id, user)
+    user_message = extract_last_user_message(body.messages)
+    client = await create_user_client(access_token)
+    retriever = DocumentRetriever()
+    return StreamingResponse(
+        run_turn(
+            client=client,
+        )
     )

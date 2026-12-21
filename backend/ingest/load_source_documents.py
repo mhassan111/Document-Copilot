@@ -7,6 +7,7 @@ from contextlib import aclosing
 from datetime import UTC, date, datetime
 from pathlib import Path
 
+from pyiceberg import manifest
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 

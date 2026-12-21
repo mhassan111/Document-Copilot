@@ -7,9 +7,9 @@ from uuid import UUID
 
 
 def reciprocal_rank_fusion(
-    rankings: list[list[UUID]],
-    *,
-    k: int = 60,
+        rankings: list[list[UUID]],
+        *,
+        k: int = 60,
 ) -> list[tuple[UUID, float]]:
     scores: dict[UUID, float] = defaultdict(float)
     for ranking in rankings:

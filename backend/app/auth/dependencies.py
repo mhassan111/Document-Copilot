@@ -31,7 +31,7 @@ def _unauthorized(detail: str = "Not authenticated") -> HTTPException:
 
 
 async def get_access_token(
-    credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
+        credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
 ) -> str:
     if credentials is None or credentials.scheme.lower() != "bearer":
         raise _unauthorized()
@@ -44,7 +44,7 @@ async def get_access_token(
 
 
 async def get_current_user(
-    access_token: str = Depends(get_access_token),
+        access_token: str = Depends(get_access_token),
 ) -> CurrentUser:
     client = await acreate_client(
         settings.supabase_url,

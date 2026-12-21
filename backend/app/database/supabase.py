@@ -9,8 +9,8 @@ _service_role_client: AsyncClient | None = None
 
 
 def _server_client_options(
-    *,
-    access_token: str | None = None,
+        *,
+        access_token: str | None = None,
 ) -> AsyncClientOptions:
     headers: dict[str, str] = {}
     if access_token is not None:

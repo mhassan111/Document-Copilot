@@ -1,26 +1,26 @@
-import type { ReactNode } from 'react'
-import { Navigate } from 'react-router-dom'
+import type {ReactNode} from 'react'
+import {Navigate} from 'react-router-dom'
 
-import { useSession } from '@/hooks/useSession'
+import {useSession} from '@/hooks/useSession'
 
 type ProtectedRouteProps = {
-  children: ReactNode
+    children: ReactNode
 }
 
-export function ProtectedRoute({ children }: ProtectedRouteProps) {
-  const session = useSession()
+export function ProtectedRoute({children}: ProtectedRouteProps) {
+    const session = useSession()
 
-  if (session === undefined) {
-    return (
-      <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">
-        Loading session…
-      </div>
-    )
-  }
+    if (session === undefined) {
+        return (
+            <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">
+                Loading session…
+            </div>
+        )
+    }
 
-  if (!session) {
-    return <Navigate to="/login" replace />
-  }
+    if (!session) {
+        return <Navigate to="/login" replace/>
+    }
 
-  return children
+    return children
 }

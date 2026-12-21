@@ -37,11 +37,11 @@ def extract_last_user_message(messages: list[UIMessage]) -> UIMessage:
 
 
 def ui_message_to_insert(
-    message: UIMessage,
-    *,
-    thread_id: uuid.UUID,
-    sequence: int,
-    message_id: uuid.UUID | None = None,
+        message: UIMessage,
+        *,
+        thread_id: uuid.UUID,
+        sequence: int,
+        message_id: uuid.UUID | None = None,
 ) -> dict[str, Any]:
     parts = [part.model_dump(by_alias=True, mode="json") for part in message.parts]
     return {
@@ -79,8 +79,8 @@ def row_to_ui_message(row: dict[str, Any]) -> UIMessage:
 
 
 def citation_parts_from_grounded_answer(
-    answer: GroundedAnswer,
-    registry: TurnRegistry,
+        answer: GroundedAnswer,
+        registry: TurnRegistry,
 ) -> list[CitationPart]:
     parts: list[CitationPart] = []
     for citation in answer.citations:
@@ -105,10 +105,10 @@ def citation_parts_from_grounded_answer(
 
 
 def build_assistant_message(
-    answer: GroundedAnswer,
-    registry: TurnRegistry,
-    *,
-    message_id: uuid.UUID | None = None,
+        answer: GroundedAnswer,
+        registry: TurnRegistry,
+        *,
+        message_id: uuid.UUID | None = None,
 ) -> UIMessage:
     parts: list[MessagePart] = [TextPart(text=answer.answer)]
     parts.extend(citation_parts_from_grounded_answer(answer, registry))

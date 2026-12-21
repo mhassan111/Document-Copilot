@@ -16,7 +16,6 @@ class TextPart(BaseModel):
 
 class CitationPayload(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
-
     citation_index: int = Field(alias="citationIndex")
     chunk_id: uuid.UUID = Field(alias="chunkId")
     excerpt: str
@@ -67,6 +66,10 @@ class CitationContextResponse(BaseModel):
     source_url: str = Field(alias="sourceUrl")
     chunks: list[CitationContextChunk]
     table: CitationContextTable | None = None
+
+
+class _CitationContextResponse(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
 
 
 class StatusPayload(BaseModel):

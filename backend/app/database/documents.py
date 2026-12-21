@@ -6,13 +6,14 @@ from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
+from strictyaml.ruamel import anchor
 
 from app.database.models import DocumentChunk, SourceDocument
 
 
 def get_chunks_by_ids(
-    session: Session,
-    chunk_ids: list[UUID],
+        session: Session,
+        chunk_ids: list[UUID],
 ) -> dict[UUID, DocumentChunk]:
     if not chunk_ids:
         return {}
@@ -26,8 +27,8 @@ def get_chunks_by_ids(
 
 
 def get_chunk_with_document(
-    session: Session,
-    chunk_id: UUID,
+        session: Session,
+        chunk_id: UUID,
 ) -> tuple[DocumentChunk, SourceDocument] | None:
     chunk = session.scalar(
         select(DocumentChunk)
@@ -40,9 +41,9 @@ def get_chunk_with_document(
 
 
 def get_surrounding_chunks(
-    session: Session,
-    chunk_id: UUID,
-    radius: int,
+        session: Session,
+        chunk_id: UUID,
+        radius: int,
 ) -> list[DocumentChunk]:
     if radius < 1:
         return []
@@ -70,9 +71,9 @@ def get_surrounding_chunks(
 
 
 def get_chunk_context(
-    session: Session,
-    chunk_id: UUID,
-    radius: int,
+        session: Session,
+        chunk_id: UUID,
+        radius: int,
 ) -> list[DocumentChunk] | None:
     anchor = session.scalar(
         select(DocumentChunk)

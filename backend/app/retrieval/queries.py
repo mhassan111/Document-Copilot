@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from uuid import UUID
 
+from rtree import index
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
@@ -57,11 +58,11 @@ def _rows_to_hits(rows: list) -> list[RankedChunkHit]:
 
 
 def semantic_search(
-    session: Session,
-    query_vec: list[float],
-    *,
-    limit: int,
-    filters: SearchFilters | None = None,
+        session: Session,
+        query_vec: list[float],
+        *,
+        limit: int,
+        filters: SearchFilters | None = None,
 ) -> list[RankedChunkHit]:
     filter_clause = _build_filters(filters)
     sql = f"""
@@ -84,11 +85,11 @@ def semantic_search(
 
 
 def full_text_search(
-    session: Session,
-    query_text: str,
-    *,
-    limit: int,
-    filters: SearchFilters | None = None,
+        session: Session,
+        query_text: str,
+        *,
+        limit: int,
+        filters: SearchFilters | None = None,
 ) -> list[RankedChunkHit]:
     fts_config = settings.retrieval_fts_config
     filter_clause = _build_filters(filters)

@@ -88,8 +88,8 @@ async def test_read_surrounding_chunks_registers_neighbors() -> None:
     ctx = _ctx()
 
     with patch(
-        "app.assistant.tools._read_surrounding_sync",
-        return_value=[anchor, neighbor],
+            "app.assistant.tools._read_surrounding_sync",
+            return_value=[anchor, neighbor],
     ):
         result = await read_surrounding_chunks(ctx, str(anchor.chunk_id))
 
@@ -112,8 +112,8 @@ async def test_read_chunks_registers_all_found_passages() -> None:
     ctx = _ctx()
 
     with patch(
-        "app.assistant.tools._read_chunks_sync",
-        return_value=[first, second],
+            "app.assistant.tools._read_chunks_sync",
+            return_value=[first, second],
     ):
         result = await read_chunks(
             ctx,
