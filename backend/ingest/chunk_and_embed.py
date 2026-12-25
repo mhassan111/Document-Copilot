@@ -171,7 +171,15 @@ def ingest_accessions(
         skip_existing: bool = True,
         force: bool = False,
 ) -> IngestCounts:
-    engine = create_engine(settings.sqlalchemy_database_url)
+    engine = create_engine(settings.sqlalchemy_database_url,
+                           pool_pre_ping=True,
+                           connect_args={
+                               "keepalives": 1,
+                               "keepalives_idle": 30,
+                               "keepalives_interval": 10,
+                               "keepalives_count": 5,
+                           },
+                           )
     counts = IngestCounts()
 
     with Session(engine) as session:

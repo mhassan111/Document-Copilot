@@ -39,8 +39,8 @@ class FakeGroundingJudge:
         self.calls: list[list[CitationGroundingCase]] = []
 
     async def judge(
-        self,
-        cases: list[CitationGroundingCase],
+            self,
+            cases: list[CitationGroundingCase],
     ) -> list[CitationGroundingDecision]:
         self.calls.append(cases)
         if self.fail:
@@ -60,8 +60,8 @@ class MissingBatchDecisionJudge:
         self.calls: list[list[CitationGroundingCase]] = []
 
     async def judge(
-        self,
-        cases: list[CitationGroundingCase],
+            self,
+            cases: list[CitationGroundingCase],
     ) -> list[CitationGroundingDecision]:
         self.calls.append(cases)
         if len(cases) > 1:
@@ -83,10 +83,10 @@ class MissingBatchDecisionJudge:
 
 
 def _validate(
-    answer: GroundedAnswer,
-    registry: TurnRegistry,
-    *,
-    judge: FakeGroundingJudge | None = None,
+        answer: GroundedAnswer,
+        registry: TurnRegistry,
+        *,
+        judge: FakeGroundingJudge | None = None,
 ):
     return asyncio.run(
         GroundingValidator(judge=judge or FakeGroundingJudge()).validate(

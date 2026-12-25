@@ -18,7 +18,15 @@ _session_factory: sessionmaker[Session] | None = None
 def get_engine() -> Engine:
     global _engine, _session_factory
     if _engine is None:
-        _engine = create_engine(settings.sqlalchemy_database_url)
+        _engine = create_engine(settings.sqlalchemy_database_url,
+                                pool_pre_ping=True,
+                                connect_args={
+                                    "keepalives": 1,
+                                    "keepalives_idle": 30,
+                                    "keepalives_interval": 10,
+                                    "keepalives_count": 5,
+                                },
+                                )
         _session_factory = sessionmaker(bind=_engine, expire_on_commit=False)
     return _engine
 

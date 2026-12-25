@@ -6,7 +6,9 @@ from pathlib import Path
 
 from pydantic_ai import Agent, UsageLimits
 from pydantic_ai.models.google import GoogleModel
+from pydantic_ai.models.openrouter import OpenRouterModel, OpenRouterModelSettings
 from pydantic_ai.providers.google import GoogleProvider
+from pydantic_ai.providers.openrouter import OpenRouterProvider
 
 from app.assistant.deps import DocumentAgentDeps
 from app.assistant.outputs import GroundedAnswer
@@ -28,16 +30,32 @@ _document_agent: Agent[DocumentAgentDeps, GroundedAnswer] | None = None
 def get_document_agent() -> Agent[DocumentAgentDeps, GroundedAnswer]:
     global _document_agent
     if _document_agent is None:
-        model = GoogleModel(
+        # model = GoogleModel(
+        #     settings.gemini_chat_model,
+        #     provider=GoogleProvider(api_key=settings.gemini_api_key),
+        # )
+        # _document_agent = Agent(
+        #     model,
+        #     deps_type=DocumentAgentDeps,
+        #     output_type=GroundedAnswer,
+        #     instructions=INSTRUCTIONS,
+        #     tools=[search_filings, read_chunks, read_chunk, read_surrounding_chunks],
+        # )
+        model = OpenRouterModel(
             settings.gemini_chat_model,
-            provider=GoogleProvider(api_key=settings.gemini_api_key),
+            provider=OpenRouterProvider(api_key=settings.gemini_api_key),
         )
+
         _document_agent = Agent(
             model,
             deps_type=DocumentAgentDeps,
             output_type=GroundedAnswer,
             instructions=INSTRUCTIONS,
             tools=[search_filings, read_chunks, read_chunk, read_surrounding_chunks],
+            model_settings=OpenRouterModelSettings(
+                temperature=settings.gemini_agent_temperature,
+                openrouter_reasoning={"effort": "medium"},
+            ),
         )
     return _document_agent
 
